@@ -1,3 +1,5 @@
+**Live Demo:** https://study-locker-eiae.onrender.com/
+
 # Study Locker
 
 **Live app:** PASTE YOUR RENDER LINK HERE
