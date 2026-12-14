@@ -1,0 +1,70 @@
+# Sample requests for the Study Locker API.
+# In VS Code, install the "REST Client" extension and click "Send Request" above a request.
+# REST Client keeps the cookie from "Create an account" and "Sign in" and sends it with the next
+# requests, the way a browser does. Postman users: import postman/study-locker.postman_collection.json.
+# Use made-up emails and a practice password only: never a password you use anywhere else.
+
+@base = http://localhost:3000
+@email = priya.practice@example.com
+@password = practice-pass-2468
+
+### Create an account (sets the token cookie)
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Priya Practice", "email": "{{email}}", "password": "{{password}}" }
+
+### The same email again: expect 409
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Priya Again", "email": "PRIYA.PRACTICE@example.com", "password": "{{password}}" }
+
+### A password with no number: expect 400
+POST {{base}}/api/auth/register
+Content-Type: application/json
+
+{ "name": "Weak Example", "email": "weak.example@example.com", "password": "onlyletters" }
+
+### Who is signed in, and when the sign-in ends
+GET {{base}}/api/auth/me
+
+### Add a goal
+# @name addGoal
+POST {{base}}/api/goals
+Content-Type: application/json
+
+{ "text": "Revise SQL joins" }
+
+### Your goals, newest first
+GET {{base}}/api/goals
+
+### Tick the goal added above
+PATCH {{base}}/api/goals/{{addGoal.response.body.$.id}}
+Content-Type: application/json
+
+{ "done": true }
+
+### Remove it
+DELETE {{base}}/api/goals/{{addGoal.response.body.$.id}}
+
+### Sign out (clears the cookie)
+POST {{base}}/api/auth/logout
+
+### Who is signed in now: expect 401
+GET {{base}}/api/auth/me
+
+### A wrong password: expect 401
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "{{email}}", "password": "not-the-password-1" }
+
+### Sign in again
+POST {{base}}/api/auth/login
+Content-Type: application/json
+
+{ "email": "{{email}}", "password": "{{password}}" }
+
+### Delete the account and its goals (you must be signed in)
+DELETE {{base}}/api/auth/me

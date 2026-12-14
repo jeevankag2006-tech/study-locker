@@ -1,0 +1,23 @@
+{
+  "name": "study-locker",
+  "version": "1.0.0",
+  "description": "Sign-up and sign-in with bcrypt and a JWT in an HTTP-only cookie, and private goals for each account (Workora practice task)",
+  "private": true,
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "check": "node check-api.mjs",
+    "reset": "node reset-data.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.2",
+    "cookie-parser": "^1.4.7",
+    "express": "^5.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

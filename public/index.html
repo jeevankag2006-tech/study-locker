@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Locker</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="wrap">
+    <!-- Shown when nobody is signed in -->
+    <section id="signed-out" class="auth" hidden>
+      <div class="auth-intro">
+        <p class="brand"><span class="logo" aria-hidden="true">SL</span> Study Locker</p>
+        <p class="eyebrow">YOUR PRIVATE STUDY SPACE</p><h1>Big goals. <span>Small steps.</span></h1>
+        <p class="lead">Plan your study sessions, track your progress and keep your goals private in your own personal workspace.</p>
+        <ul class="facts">
+          <li>Your password is stored only as a bcrypt hash, never as text.</li>
+          <li>A sign-in lasts one hour, in a cookie that page scripts cannot read.</li>
+          <li>Five wrong passwords pause sign-in for that email for 15 minutes.</li>
+        </ul>
+      </div>
+
+      <form id="auth-form" class="card auth-card">
+        <div class="auth-title"><p class="eyebrow">SECURE ACCESS</p><h2>Welcome to your locker</h2><p class="muted small">Sign in or create a practice account to get started.</p></div>
+        <div class="switch" role="group" aria-label="Sign in or create an account">
+          <button type="button" data-mode="signin" aria-pressed="true">Sign in</button>
+          <button type="button" data-mode="signup" aria-pressed="false">Create account</button>
+        </div>
+        <div class="field" id="name-field" hidden>
+          <label for="name">Your name</label>
+          <input id="name" type="text" autocomplete="name" maxlength="60">
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" type="email" autocomplete="username" maxlength="254" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="password-row">
+            <input id="password" type="password" autocomplete="current-password" maxlength="72" required
+                   aria-describedby="password-help">
+            <button id="show-password" class="ghost" type="button" aria-pressed="false" aria-label="Show password">Show</button>
+          </div>
+          <p id="password-help" class="help" hidden>At least 8 characters, with a letter and a number.</p>
+        </div>
+        <button id="auth-submit" class="primary" type="submit">Sign in</button>
+        <p id="auth-message" class="message" role="status" aria-live="polite"></p><p class="demo-note">Practice app · Use a made-up email and a unique practice password.</p>
+      </form>
+    </section>
+
+    <!-- Shown when someone is signed in -->
+    <section id="signed-in" hidden>
+      <header class="top">
+        <p class="brand"><span class="logo" aria-hidden="true">SL</span> Study Locker</p>
+        <div class="who">
+          <span id="avatar" class="avatar" aria-hidden="true"></span>
+          <span class="who-text"><strong id="user-name"></strong><span id="user-email" class="muted small"></span></span>
+          <button id="sign-out" class="ghost" type="button">Sign out</button>
+        </div>
+      </header>
+
+      <div class="layout">
+        <section class="card" aria-labelledby="goals-title">
+          <div class="goals-head">
+            <h2 id="goals-title">Your study goals</h2>
+            <p id="progress" class="muted small"></p>
+          </div>
+          <div class="bar" aria-hidden="true"><span id="bar-fill"></span></div>
+          <form id="goal-form" class="add">
+            <label class="visually-hidden" for="goal-text">New goal</label>
+            <input id="goal-text" type="text" maxlength="120" placeholder="For example: revise SQL joins" required>
+            <button class="primary" type="submit">Add goal</button>
+          </form>
+          <p id="goal-message" class="message" role="status" aria-live="polite"></p>
+          <ul id="goals" class="goals"></ul>
+          <p id="empty" class="empty" hidden>No goals yet. Add your first one above.</p>
+        </section>
+
+        <aside class="card session" aria-labelledby="session-title">
+          <h2 id="session-title">Your session</h2>
+          <dl>
+            <div><dt>Signed in as</dt><dd id="session-email"></dd></div>
+            <div><dt>Ends at</dt><dd id="session-end"></dd></div>
+            <div><dt>Kept in</dt><dd><span class="pill">HTTP-only cookie</span><span class="dd-note">The page's JavaScript cannot read it.</span></dd></div>
+          </dl>
+          <button id="delete-account" class="danger" type="button">Delete my account</button>
+          <p class="help">Removes your account and all your goals for good.</p>
+        </aside>
+      </div>
+    </section>
+  <footer class="footer">STUDY LOCKER <span>·</span> Workora Task 06 <span>·</span> Private by design</footer>
+  </main>
+</body>
+</html>
